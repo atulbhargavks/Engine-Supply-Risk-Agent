@@ -103,11 +103,15 @@ To try it locally, put the same values in `.env` and run `npm run weekly-report`
 - Loop stops after 8 steps with a clear message.
 
 ## Examples
-| Example | Tools used |
-|---|---|
-| "Can Kaveri reduce Tejas's dependence on US engines?" | `lookup_engine`, `get_kaveri_milestones`, `calculate_gap`, `search_news` |
+Which tools the agent used in three real runs. The full conversations, tool calls and results are in [LLM_LOGS.md](LLM_LOGS.md).
 
-_Paste real example outputs here (screenshots / final answers)._
+| # | Question | Tools used | Model calls |
+|---|---|---|---|
+| 1 | "Can Kaveri reduce Tejas's dependence on US engines?" | `lookup_engine` ×3, `get_kaveri_milestones` ×1, `calculate_gap` ×2, `search_news` ×2 | 3 |
+| 2 | "What is the thrust gap between Kaveri and the Tejas Mk2 F414 engine?" | `lookup_engine` ×1, `get_kaveri_milestones` ×1, `calculate_gap` ×1, `search_news` ×1 | 3 |
+| 3 | "Tell me how the Tejas engines and US general electric engines." | `lookup_engine` ×3, `get_kaveri_milestones` ×1, `search_news` ×3, `calculate_gap` ×1 | 3 |
+
+Tool choice is made by the model, so another run may differ. Files in `logs/` dated 2026-12-21 are from the earlier Gemini version.
 
 ## Logs
 Each run saves `logs/run-<timestamp>.json` with the UI events and every Fireworks request body and response (field `llm_calls`). The API key is sent only in a header and is never logged.
