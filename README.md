@@ -1,0 +1,54 @@
+# Engine Supply Risk Agent
+
+A small standalone web app (Node + Express, no frameworks beyond that) where a Fireworks-hosted DeepSeek agent assesses engine supply risk for India's Tejas fighter jets using **public information only** (supply chain, news, schedules — no engine design). The UI shows every step of the reasoning chain: user query, model thoughts, each tool call and result, and the final verdict.
+
+## Setup
+1. Node 18+ required (uses global `fetch`).
+2. `npm install`
+3. `copy .env.example .env` and put your Fireworks key in `FIREWORKS_API_KEY`. If you already have a `.env`, add that line to it. Restart the server after changes.
+4. `npm start` → open http://localhost:3000
+5. `npm run test-tools` runs all tools without the LLM (good and bad inputs).
+
+## Architecture
+- `server.js` – Express; `POST /api/ask` streams each step as NDJSON; saves a run log.
+- `agent.js` – the loop: calls Fireworks chat completions (`accounts/fireworks/routers/deepseek-v4p1-flash-1214-us`, OpenAI-style tool calling) with the **full history** each turn (system prompt, user query, assistant messages incl. `tool_calls` and `reasoning_content`, `tool` results), executes requested tools locally, repeats until plain text. Max 8 steps, 4096 max output tokens and a 90 s timeout per call.
+- `agent.gemini.js` – backup of the earlier Gemini version; not loaded by the server. To go back, copy it over `agent.js` and set `GEMINI_API_KEY` in `.env`. That calls Google, so the US-only guarantee no longer applies.
+- `tools.js` – 4 tools (declaration + `execute`). Each returns `{ok:true,...}` or `{ok:false,error}`.
+- `data/engines.json`, `data/kaveri.json` – approximate public data with sources.
+- `public/` – UI (timeline of cards, tools sidebar).
+
+## Tools
+| Tool | What it does | Source |
+|---|---|---|
+| `lookup_engine(aircraft)` | Engine, supplier, thrust, orders, deliveries, dependency for Tejas Mk1/Mk1A/Mk2 | local `engines.json` |
+| `get_kaveri_milestones()` | Kaveri tests, thrust achieved vs target, partnerships, status | local `kaveri.json` |
+| `calculate_gap(current, target)` | Gap, % achieved, % shortfall (kN) | plain code |
+| `search_news(topic, days)` | Up to 6 recent headlines | Google News RSS |
+
+## Error handling
+- Tools give actionable errors (e.g. `Unknown aircraft 'Mk3'. Valid options: ...`); the model sees them and can retry with corrected args.
+- Fireworks HTTP errors (400/401/403/404/429/500/503) become friendly messages; 429/503 are retried once. Timeouts, cut-off replies (`finish_reason: length`) and empty replies are reported as errors.
+- Tool arguments that are not valid JSON are returned to the model as that call's error so it can retry.
+- Loop stops after 8 steps with a clear message.
+
+## Examples
+| Example | Tools used |
+|---|---|
+| "Can Kaveri reduce Tejas's dependence on US engines?" | `lookup_engine`, `get_kaveri_milestones`, `calculate_gap`, `search_news` |
+
+_Paste real example outputs here (screenshots / final answers)._
+
+## Logs
+Each run saves `logs/run-<timestamp>.json` with the UI events and every Fireworks request body and response (field `llm_calls`). The API key is sent only in a header and is never logged.
+
+## Security
+Keep your key in `.env` (git-ignored). Never commit it.
+
+## Data residency
+Model calls go only to `us.api.fireworks.ai` with a `-us` model ID, with no fallback. This US-only setting covers **model calls only**: `search_news` still queries Google News (India edition), and run logs are stored on your machine.
+
+## Data caveat
+Figures are approximate, from public reporting; verify before relying.
+
+## Roadmap
+News monitor with alerts · what-if halted-supply simulator · stock-price/news correlation · multi-agent version · drone component import tracker.

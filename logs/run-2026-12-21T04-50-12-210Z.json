@@ -1,0 +1,1480 @@
+{
+  "question": "Can Kaveri reduce Tejas's dependence on US engines?",
+  "events": [
+    {
+      "type": "user",
+      "text": "Can Kaveri reduce Tejas's dependence on US engines?",
+      "elapsed_ms": 0
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "name": "lookup_engine",
+      "args": {
+        "aircraft": "Tejas Mk1"
+      },
+      "elapsed_ms": 825
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "name": "lookup_engine",
+      "result": {
+        "ok": true,
+        "aircraft": "Tejas Mk1",
+        "engine": "GE F404-IN20",
+        "supplier": "General Electric (USA)",
+        "thrust_kn_afterburning": 84,
+        "orders": "Initial-batch/LSP Mk1 fleet is small (~40 aircraft ordered in total with IOC/FOC variants)",
+        "deliveries": "Flying with F404-IN20 engines delivered under earlier contracts",
+        "dates": "Mk1 inducted by IAF from 2016 (IOC 2015, FOC 2019)",
+        "dependency": "Fully dependent on US-origin F404 engine; no Indian engine in service.",
+        "confidence": "medium",
+        "sources": [
+          "Public reporting: HAL / MoD press releases; Indian defence media"
+        ],
+        "note": "Approximate figures from public reporting; verify before relying"
+      },
+      "elapsed_ms": 825
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "name": "lookup_engine",
+      "args": {
+        "aircraft": "Tejas Mk1A"
+      },
+      "elapsed_ms": 825
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "name": "lookup_engine",
+      "result": {
+        "ok": true,
+        "aircraft": "Tejas Mk1A",
+        "engine": "GE F404-IN20",
+        "supplier": "General Electric (USA)",
+        "thrust_kn_afterburning": 84,
+        "orders": "2021 contract: 99 F404-IN20 engines (~USD 716M) for 83 Mk1A; further 113 F404 engines reported ordered in late 2025 for 97 Mk1A",
+        "engines_ordered_total": 212,
+        "deliveries": "Deliveries reported delayed versus original schedule (GE supply-chain issues); exact delivered count not firmly public",
+        "dates": "First contract Nov 2021 (HAL-GE); further order reported late 2025",
+        "dependency": "Entirely dependent on GE F404 supply; delays have held up Mk1A deliveries to IAF.",
+        "confidence": "medium",
+        "sources": [
+          "Public reporting: HAL-GE contract news (2021)",
+          "Defence media reports (late 2025) on 113-engine order"
+        ],
+        "note": "Approximate figures from public reporting; verify before relying"
+      },
+      "elapsed_ms": 826
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "name": "lookup_engine",
+      "args": {
+        "aircraft": "Tejas Mk2"
+      },
+      "elapsed_ms": 826
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "name": "lookup_engine",
+      "result": {
+        "ok": true,
+        "aircraft": "Tejas Mk2",
+        "engine": "GE F414-INS6",
+        "supplier": "General Electric (USA), with planned HAL-GE co-production",
+        "thrust_kn_afterburning": 98,
+        "orders": "No production engine order known; HAL-GE co-production/technology-transfer deal under negotiation",
+        "deliveries": "None; aircraft still in development",
+        "dates": "HAL-GE MoU June 2023; deal negotiation ongoing as of latest reports",
+        "dependency": "Planned on US F414; local co-production would reduce but not remove dependency.",
+        "confidence": "low-medium",
+        "sources": [
+          "Public reporting: June 2023 GE-HAL MoU coverage",
+          "Defence media on F414 negotiations"
+        ],
+        "note": "Approximate figures from public reporting; verify before relying"
+      },
+      "elapsed_ms": 826
+    },
+    {
+      "type": "tool_call",
+      "step": 1,
+      "name": "get_kaveri_milestones",
+      "args": {},
+      "elapsed_ms": 826
+    },
+    {
+      "type": "tool_result",
+      "step": 1,
+      "name": "get_kaveri_milestones",
+      "result": {
+        "ok": true,
+        "note": "Approximate figures from public reporting; verify before relying",
+        "program": "Kaveri (GTX-35VS), GTRE/DRDO",
+        "thrust_kn": {
+          "target_afterburning": 81,
+          "target_dry": 51,
+          "achieved_afterburning_range": [
+            70,
+            73
+          ],
+          "achieved_afterburning_best": 73,
+          "confidence": "medium",
+          "source": "Public reporting on GTRE tests incl. high-altitude tests in Russia (Gromov Flight Research Institute)"
+        },
+        "tests": [
+          {
+            "when": "2000s-2010s",
+            "what": "Ground and high-altitude tests in Russia reaching roughly 70-73 kN wet",
+            "source": "Public reporting; exact dates uncertain"
+          }
+        ],
+        "certification_for_tejas": "Never certified or cleared for Tejas; Tejas Mk1/Mk1A fly on F404.",
+        "current_direction": {
+          "summary": "Pursued as a dry derivative (~46-49 kN) for unmanned combat aircraft",
+          "dry_derivative_thrust_kn": [
+            46,
+            49
+          ],
+          "confidence": "medium",
+          "source": "Public reporting on DRDO plans (2024-2025)"
+        },
+        "partnerships": [
+          {
+            "partner": "Safran (France)",
+            "what": "Reported talks (2025) on a higher-thrust engine for AMCA",
+            "confidence": "low-medium",
+            "source": "Defence media reports 2025"
+          }
+        ],
+        "status": "Not a near-term replacement for F404/F414 on Tejas"
+      },
+      "elapsed_ms": 826
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "name": "calculate_gap",
+      "args": {
+        "target": 84,
+        "current": 73
+      },
+      "elapsed_ms": 1431
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "name": "calculate_gap",
+      "result": {
+        "ok": true,
+        "current": 73,
+        "target": 84,
+        "gap": 11,
+        "percent_of_target_achieved": 86.9,
+        "percent_shortfall": 13.1,
+        "note": "Values are assumed to be in kN (thrust). A negative gap means current exceeds target."
+      },
+      "elapsed_ms": 1431
+    },
+    {
+      "type": "tool_call",
+      "step": 2,
+      "name": "search_news",
+      "args": {
+        "days": 90,
+        "topic": "Kaveri engine Tejas supply risk"
+      },
+      "elapsed_ms": 1432
+    },
+    {
+      "type": "tool_result",
+      "step": 2,
+      "name": "search_news",
+      "result": {
+        "ok": true,
+        "topic": "Kaveri engine Tejas supply risk",
+        "days": 90,
+        "count": 6,
+        "items": [
+          {
+            "title": "IAF has lent DRDO a Tejas fighter to test indigenous Kaveri jet engine: Air Force Chief - India Today",
+            "source": "India Today",
+            "date": "Mon, 07 Dec 2026 08:00:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRnl1M3RGV1VUQXVfcHpTenFoNjhkUWJ1Rk9FSzZDQnVKTll1Mk1oZnpEblp6dkhuWVFIZERxMGhWdFpjY0U0SU4wY255TnFmdWRNZU1NNFg5YjI0b1F3X0NFTGN6cFo1YnF4RlZZQlhMbkJ0dzFJWFpNbG56OGJNa0NfNi1FRFpGT0FEQklpYWZsb2x3eEthZF9hQUR2REtIX011S1FCZlZvakhEaGtub25rcDRRcGFxRms3NUVKdkxPUVlEaTFHcUF4RC1nd1RWVDdGV1p3WnhjRGtUUnBB0gHkAUFVX3lxTE1pdW9aYTVNeS16a283aWQ1V1lNZkJFUzJaNVZjOVM4T08yYjczLXBXZHV3bUszZFhycEp0SEd0ZHU0UFZURGZiWHpRZU10R1ZpcHY4QXBtandFVUxuUFhaNVdpZXB1RGgtYVgtTjE4YzV5clhXd21VRU5vTjFVTUlkWTh2ekVuTVBMSDNlalh6NWRBcXllYVpGX1dHMVNYblBYVS1fOXM5RS1taHI2V0trSXczUk9ZUW55M0k4M0hoQVVfNDdiY29SbFllV1pWVE4tTHZhVEh4OFRTTXk3M0lXSjBTXw?oc=5"
+          },
+          {
+            "title": "We’ve lent DRDO a Tejas fighter to test desi Kaveri jet engine: IAF chief - The Times of India",
+            "source": "The Times of India",
+            "date": "Tue, 08 Dec 2026 08:00:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQeFJQcGdUS21CNXpzNFVrM1NhaTlLR2RFUlRxUGFzV2hWVHhfanlheGY2MTY5UGNpQ28zc3VGSTdtckRpOVJ6OWJXWndfVW5FRHNxbjhJZURSRnF2b2RVVWtla3ZseGpUSk91NzkyM2NSc3pyWVVmdTZqVGNpSlpRQTZadGh4eVdMSGpLS20tejh5eThPWXdKV29DZWRLMzdLVzk1RERjWlJhanlNdWkwWTd2RFFISnNNaUd6WXpQOU52TzNmd29VNVJrSmgxLVFjQ05GUGdjMjE2aUZUYUdj0gHkAUFVX3lxTE5UQzBrb3RxNmNKaXpqN1F2NUpRUndscXNPR1pFZEpWWHVvR011LUFNQTktUXZWM1d3cm15V0R3VDhvTkFLbXpZZEs4RXZ3SmJwZ1htTDduVDJOQ1FpWDhXbkc1WEo1Nm92Yy1wcXhDMDVJNExxZmlBV0QtWVVxY3ByN25PSjRaTWFERE95QjAzbVVlaWtCZlp5QnRBLXVzNkJ0TnVWSTlOc1FVWFE4ck5ibVlXb3R5aXhReTk1b002S1BhSWlINkxKUjFzOVJWLUdveDMxM0xXRkRHeEU2blN5b3R3NQ?oc=5"
+          },
+          {
+            "title": "Opinion - How Over-Reliance on US Engines Puts Tejas Mk1A, Mk2, and AMCA at Risk Without Domestic or Diversified Alternatives - Defence.in",
+            "source": "Defence.in",
+            "date": "Tue, 01 Dec 2026 08:00:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPV1MwRnh2em1zVjdrZjBwUkFkVDdUNEtGdVdIVUJzMjl6SVdFVk9uYnJ1MktTTEtUTWhJMzdBS3FiSWJwcVVpZkliVjZTWjJFeE1WWHR5cThqcjVLMmk4RDFyMXJ2cjJqNE1taVBrTlFHTjU4dTAyMkZfNmM4M0pMMjQ1M0NzMDNVaVR4cmI1bzhLaGlJRDZKcGthUkVNcHQ2VUdiQ08zNmR1ZkpwQ2lqTDFGdTNqTEREX3AtdXYwNDJxOUR4TGllU1l6LUd6TUV3ZUJvVHZWcTNCSVdwUWw1OQ?oc=5"
+          },
+          {
+            "title": "Delinking Kaveri From Tejas Was a Critical Mistake That Derailed Indigenous Engine Development, Claims Former Scientist - Defence.in",
+            "source": "Defence.in",
+            "date": "Wed, 07 Oct 2026 07:00:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNeDhCRVlzRHdnbUtoNzR4blRLWFNQSUZZX1ZaVExRaDMtZ0h1YUY4Ym9ld0hCejFwS01acWxwWFZzVFo0MWtKSkx0T0JqWlhLZ0d5a1pnN09tUXNXYkk3OVBMWnRobUFGcjA0M3FocHFpbGtpck8yV0dJS0ExdzVsYWE1Ulg2UllBMXE3aC1yOGY5bHJyalR6NV96OVU1c0k0NllHTG9FWlVEUUpoUVJDYWhSR0pXOXJMalR6d1R3Skx2S0VodEt4ZDhwVUFqZGpPUEZIZ3d6VXZ4bWtKdjRrNDRYdGtJWlk?oc=5"
+          },
+          {
+            "title": "Why India Chose GE Over Russian Engines for Tejas Jets? And Why Indigenisation Remains the Only Real Solution? - Defence.in",
+            "source": "Defence.in",
+            "date": "Wed, 11 Nov 2026 08:00:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZHRKMWNTY3pvaDFwd19MRUhyQW12c2E5YlVNcnNTTktwaF9sdkttY0l5cDFNY0lDZWlfVldpVFZqc0ZQYzgyRzhMTFhPRXdEVjRFVWt0Und1OGZjMnYxcEk2V2FPWjNvamF1dzgyZUpMcm9PX2Rxc2tRZVdMV0lvaUpCQnZESE0yWnFleTY3QnNUQ0Y2Qm9zV0t3NGNTUEZuOTBsb3BnY1VjSGVGdDdRdDdDUWphTFJ5bUg2Y1VlLWt3bzQyMGQ5VXBkazZkUFluaHdOTWZaYzUwZw?oc=5"
+          },
+          {
+            "title": "HAL Expects 12 More GE F404 Engines by December to Accelerate Tejas Mk1A Fighter Jet Schedule - Defence.in",
+            "source": "Defence.in",
+            "date": "Tue, 29 Sep 2026 07:00:00 GMT",
+            "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNaVcydFRZb25ES1RPTFg1OTJFZFRUQkV2a2RnUFllTWJxMGdhVi1kbEZjYmhoRmhZTmxmNHJsWFF6Q2FiVXRuTFcyUHUtSEljVWt6OC01RFBfMUx4Tk9mZmZsSzBVdTkzaDFXeEs1RTFxWTFrVWVSTzhRd1BuOGtfTnd6WnFVY3RTTmREb3pkaVZ4Wm15Wkgtb3NLZTB3Q181QVRaQzhqSlQwbFNpWkthZUYzWXJNdTloLXM5VE9MbUtOZ0p6VWc?oc=5"
+          }
+        ]
+      },
+      "elapsed_ms": 1783
+    },
+    {
+      "type": "final",
+      "step": 3,
+      "text": "**Can Kaveri reduce Tejas's dependence on US engines?**\n\n1. **Current Dependency:** The Tejas Mk1 and Mk1A rely entirely on the US-origin **GE F404-IN20** engine (84 kN afterburning thrust), while the planned Tejas Mk2 depends on the **GE F414-INS6** (98 kN) [lookup_engine]. Delays in GE engine deliveries have directly bottlenecked Tejas Mk1A handovers to the IAF [lookup_engine].\n2. **Kaveri Status & Thrust Gap:** The GTRE Kaveri engine programme achieved around 70–73 kN afterburning thrust in past test campaigns [get_kaveri_milestones]. Against the Tejas Mk1/Mk1A's 84 kN requirement, the Kaveri has an absolute thrust gap of **11 kN** (achieving ~86.9% of the required target, or a **13.1% shortfall**) [calculate_gap].\n3. **Recent Developments:** Although recent reports (late 2026) confirm that the IAF has lent a Tejas fighter to DRDO to flight-test the indigenous Kaveri engine [search_news], the Kaveri has never been certified for the Tejas [get_kaveri_milestones]. It is currently being pursued primarily in dry derivative variants for unmanned platforms rather than as a near-term powerplant for the Tejas fleet [get_kaveri_milestones]. \n\n**VERDICT:** **No** (Confidence: **High**)\n*While flight-testing on a Tejas testbed has begun [search_news], the Kaveri engine cannot currently replace US engines on the Tejas due to insufficient thrust, a lack of flight certification, and a multi-decade development lag [get_kaveri_milestones].*",
+      "elapsed_ms": 3235
+    }
+  ],
+  "gemini_calls": [
+    {
+      "step": 1,
+      "request": {
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You are an Engine Supply Risk analyst for Indian fighter jets (Tejas), using public information only.\nBe concise. Use the tools to get facts; never invent numbers. Cite which tool gave each fact, e.g. (lookup_engine).\nFor questions about supply risk or dependence, also call search_news for recent developments (use days=30 to 90) before giving your verdict. When comparing engines, use calculate_gap (Kaveri best thrust vs the thrust of the engine it would replace) rather than doing the maths yourself.\nIf a tool returns an error, read it and retry with corrected arguments.\nEnd with a clear VERDICT and a confidence level (low/medium/high)."
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Can Kaveri reduce Tejas's dependence on US engines?"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "lookup_engine",
+                  "args": {
+                    "aircraft": "Tejas Mk1"
+                  },
+                  "id": "call_1610237687454141823"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3uCOSBo3ztlICDEQFzlK+Nu0fSK+MpunJXU7kcBzS0iZhilbX20yJZaFJqsOUfvs9uJk1mQhaXkMivGmeFui4PGHAc+aWE4LWVJQxvITNUCYeZSP0tIR2IX3762+GKI7y1hjM24EALsUTDjQLx78PH3dGJmGf+/ek53Wd/T5RO/YN8U1A56wDwzBfSQxYht/xne79j2ky/b/ax/qQg="
+              },
+              {
+                "functionCall": {
+                  "name": "lookup_engine",
+                  "args": {
+                    "aircraft": "Tejas Mk1A"
+                  },
+                  "id": "call_1610237687454138420"
+                }
+              },
+              {
+                "functionCall": {
+                  "name": "lookup_engine",
+                  "args": {
+                    "aircraft": "Tejas Mk2"
+                  },
+                  "id": "call_1610237687454139113"
+                }
+              },
+              {
+                "functionCall": {
+                  "name": "get_kaveri_milestones",
+                  "args": {},
+                  "id": "call_1610237687454139806"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "lookup_engine",
+                  "response": {
+                    "ok": true,
+                    "aircraft": "Tejas Mk1",
+                    "engine": "GE F404-IN20",
+                    "supplier": "General Electric (USA)",
+                    "thrust_kn_afterburning": 84,
+                    "orders": "Initial-batch/LSP Mk1 fleet is small (~40 aircraft ordered in total with IOC/FOC variants)",
+                    "deliveries": "Flying with F404-IN20 engines delivered under earlier contracts",
+                    "dates": "Mk1 inducted by IAF from 2016 (IOC 2015, FOC 2019)",
+                    "dependency": "Fully dependent on US-origin F404 engine; no Indian engine in service.",
+                    "confidence": "medium",
+                    "sources": [
+                      "Public reporting: HAL / MoD press releases; Indian defence media"
+                    ],
+                    "note": "Approximate figures from public reporting; verify before relying"
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "lookup_engine",
+                  "response": {
+                    "ok": true,
+                    "aircraft": "Tejas Mk1A",
+                    "engine": "GE F404-IN20",
+                    "supplier": "General Electric (USA)",
+                    "thrust_kn_afterburning": 84,
+                    "orders": "2021 contract: 99 F404-IN20 engines (~USD 716M) for 83 Mk1A; further 113 F404 engines reported ordered in late 2025 for 97 Mk1A",
+                    "engines_ordered_total": 212,
+                    "deliveries": "Deliveries reported delayed versus original schedule (GE supply-chain issues); exact delivered count not firmly public",
+                    "dates": "First contract Nov 2021 (HAL-GE); further order reported late 2025",
+                    "dependency": "Entirely dependent on GE F404 supply; delays have held up Mk1A deliveries to IAF.",
+                    "confidence": "medium",
+                    "sources": [
+                      "Public reporting: HAL-GE contract news (2021)",
+                      "Defence media reports (late 2025) on 113-engine order"
+                    ],
+                    "note": "Approximate figures from public reporting; verify before relying"
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "lookup_engine",
+                  "response": {
+                    "ok": true,
+                    "aircraft": "Tejas Mk2",
+                    "engine": "GE F414-INS6",
+                    "supplier": "General Electric (USA), with planned HAL-GE co-production",
+                    "thrust_kn_afterburning": 98,
+                    "orders": "No production engine order known; HAL-GE co-production/technology-transfer deal under negotiation",
+                    "deliveries": "None; aircraft still in development",
+                    "dates": "HAL-GE MoU June 2023; deal negotiation ongoing as of latest reports",
+                    "dependency": "Planned on US F414; local co-production would reduce but not remove dependency.",
+                    "confidence": "low-medium",
+                    "sources": [
+                      "Public reporting: June 2023 GE-HAL MoU coverage",
+                      "Defence media on F414 negotiations"
+                    ],
+                    "note": "Approximate figures from public reporting; verify before relying"
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "get_kaveri_milestones",
+                  "response": {
+                    "ok": true,
+                    "note": "Approximate figures from public reporting; verify before relying",
+                    "program": "Kaveri (GTX-35VS), GTRE/DRDO",
+                    "thrust_kn": {
+                      "target_afterburning": 81,
+                      "target_dry": 51,
+                      "achieved_afterburning_range": [
+                        70,
+                        73
+                      ],
+                      "achieved_afterburning_best": 73,
+                      "confidence": "medium",
+                      "source": "Public reporting on GTRE tests incl. high-altitude tests in Russia (Gromov Flight Research Institute)"
+                    },
+                    "tests": [
+                      {
+                        "when": "2000s-2010s",
+                        "what": "Ground and high-altitude tests in Russia reaching roughly 70-73 kN wet",
+                        "source": "Public reporting; exact dates uncertain"
+                      }
+                    ],
+                    "certification_for_tejas": "Never certified or cleared for Tejas; Tejas Mk1/Mk1A fly on F404.",
+                    "current_direction": {
+                      "summary": "Pursued as a dry derivative (~46-49 kN) for unmanned combat aircraft",
+                      "dry_derivative_thrust_kn": [
+                        46,
+                        49
+                      ],
+                      "confidence": "medium",
+                      "source": "Public reporting on DRDO plans (2024-2025)"
+                    },
+                    "partnerships": [
+                      {
+                        "partner": "Safran (France)",
+                        "what": "Reported talks (2025) on a higher-thrust engine for AMCA",
+                        "confidence": "low-medium",
+                        "source": "Defence media reports 2025"
+                      }
+                    ],
+                    "status": "Not a near-term replacement for F404/F414 on Tejas"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "calculate_gap",
+                  "args": {
+                    "target": 84,
+                    "current": 73
+                  },
+                  "id": "call_17808991529204662143"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3vT7SgoEWeOwKrYOWn1FiiTD/ItrSJufxDMU1fbKr0bswZ7sb3jcNLvw9NKhBvYYAoJJ6XR63TczaN5g3raQpEm13Axk5SebQCYGpGahlL0pZPOvv9Iq+yHYiPddpvkZCivaCIABxAe4FMcHCOYsTSGcba6H734yBXlGZ5UPnsKPw85cn/4BxwbPiuDWNBZNspvKdd0O81V31fO18U="
+              },
+              {
+                "functionCall": {
+                  "name": "search_news",
+                  "args": {
+                    "days": 90,
+                    "topic": "Kaveri engine Tejas supply risk"
+                  },
+                  "id": "call_17808991529204658510"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "calculate_gap",
+                  "response": {
+                    "ok": true,
+                    "current": 73,
+                    "target": 84,
+                    "gap": 11,
+                    "percent_of_target_achieved": 86.9,
+                    "percent_shortfall": 13.1,
+                    "note": "Values are assumed to be in kN (thrust). A negative gap means current exceeds target."
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "search_news",
+                  "response": {
+                    "ok": true,
+                    "topic": "Kaveri engine Tejas supply risk",
+                    "days": 90,
+                    "count": 6,
+                    "items": [
+                      {
+                        "title": "IAF has lent DRDO a Tejas fighter to test indigenous Kaveri jet engine: Air Force Chief - India Today",
+                        "source": "India Today",
+                        "date": "Mon, 07 Dec 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRnl1M3RGV1VUQXVfcHpTenFoNjhkUWJ1Rk9FSzZDQnVKTll1Mk1oZnpEblp6dkhuWVFIZERxMGhWdFpjY0U0SU4wY255TnFmdWRNZU1NNFg5YjI0b1F3X0NFTGN6cFo1YnF4RlZZQlhMbkJ0dzFJWFpNbG56OGJNa0NfNi1FRFpGT0FEQklpYWZsb2x3eEthZF9hQUR2REtIX011S1FCZlZvakhEaGtub25rcDRRcGFxRms3NUVKdkxPUVlEaTFHcUF4RC1nd1RWVDdGV1p3WnhjRGtUUnBB0gHkAUFVX3lxTE1pdW9aYTVNeS16a283aWQ1V1lNZkJFUzJaNVZjOVM4T08yYjczLXBXZHV3bUszZFhycEp0SEd0ZHU0UFZURGZiWHpRZU10R1ZpcHY4QXBtandFVUxuUFhaNVdpZXB1RGgtYVgtTjE4YzV5clhXd21VRU5vTjFVTUlkWTh2ekVuTVBMSDNlalh6NWRBcXllYVpGX1dHMVNYblBYVS1fOXM5RS1taHI2V0trSXczUk9ZUW55M0k4M0hoQVVfNDdiY29SbFllV1pWVE4tTHZhVEh4OFRTTXk3M0lXSjBTXw?oc=5"
+                      },
+                      {
+                        "title": "We’ve lent DRDO a Tejas fighter to test desi Kaveri jet engine: IAF chief - The Times of India",
+                        "source": "The Times of India",
+                        "date": "Tue, 08 Dec 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQeFJQcGdUS21CNXpzNFVrM1NhaTlLR2RFUlRxUGFzV2hWVHhfanlheGY2MTY5UGNpQ28zc3VGSTdtckRpOVJ6OWJXWndfVW5FRHNxbjhJZURSRnF2b2RVVWtla3ZseGpUSk91NzkyM2NSc3pyWVVmdTZqVGNpSlpRQTZadGh4eVdMSGpLS20tejh5eThPWXdKV29DZWRLMzdLVzk1RERjWlJhanlNdWkwWTd2RFFISnNNaUd6WXpQOU52TzNmd29VNVJrSmgxLVFjQ05GUGdjMjE2aUZUYUdj0gHkAUFVX3lxTE5UQzBrb3RxNmNKaXpqN1F2NUpRUndscXNPR1pFZEpWWHVvR011LUFNQTktUXZWM1d3cm15V0R3VDhvTkFLbXpZZEs4RXZ3SmJwZ1htTDduVDJOQ1FpWDhXbkc1WEo1Nm92Yy1wcXhDMDVJNExxZmlBV0QtWVVxY3ByN25PSjRaTWFERE95QjAzbVVlaWtCZlp5QnRBLXVzNkJ0TnVWSTlOc1FVWFE4ck5ibVlXb3R5aXhReTk1b002S1BhSWlINkxKUjFzOVJWLUdveDMxM0xXRkRHeEU2blN5b3R3NQ?oc=5"
+                      },
+                      {
+                        "title": "Opinion - How Over-Reliance on US Engines Puts Tejas Mk1A, Mk2, and AMCA at Risk Without Domestic or Diversified Alternatives - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Tue, 01 Dec 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPV1MwRnh2em1zVjdrZjBwUkFkVDdUNEtGdVdIVUJzMjl6SVdFVk9uYnJ1MktTTEtUTWhJMzdBS3FiSWJwcVVpZkliVjZTWjJFeE1WWHR5cThqcjVLMmk4RDFyMXJ2cjJqNE1taVBrTlFHTjU4dTAyMkZfNmM4M0pMMjQ1M0NzMDNVaVR4cmI1bzhLaGlJRDZKcGthUkVNcHQ2VUdiQ08zNmR1ZkpwQ2lqTDFGdTNqTEREX3AtdXYwNDJxOUR4TGllU1l6LUd6TUV3ZUJvVHZWcTNCSVdwUWw1OQ?oc=5"
+                      },
+                      {
+                        "title": "Delinking Kaveri From Tejas Was a Critical Mistake That Derailed Indigenous Engine Development, Claims Former Scientist - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Wed, 07 Oct 2026 07:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNeDhCRVlzRHdnbUtoNzR4blRLWFNQSUZZX1ZaVExRaDMtZ0h1YUY4Ym9ld0hCejFwS01acWxwWFZzVFo0MWtKSkx0T0JqWlhLZ0d5a1pnN09tUXNXYkk3OVBMWnRobUFGcjA0M3FocHFpbGtpck8yV0dJS0ExdzVsYWE1Ulg2UllBMXE3aC1yOGY5bHJyalR6NV96OVU1c0k0NllHTG9FWlVEUUpoUVJDYWhSR0pXOXJMalR6d1R3Skx2S0VodEt4ZDhwVUFqZGpPUEZIZ3d6VXZ4bWtKdjRrNDRYdGtJWlk?oc=5"
+                      },
+                      {
+                        "title": "Why India Chose GE Over Russian Engines for Tejas Jets? And Why Indigenisation Remains the Only Real Solution? - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Wed, 11 Nov 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZHRKMWNTY3pvaDFwd19MRUhyQW12c2E5YlVNcnNTTktwaF9sdkttY0l5cDFNY0lDZWlfVldpVFZqc0ZQYzgyRzhMTFhPRXdEVjRFVWt0Und1OGZjMnYxcEk2V2FPWjNvamF1dzgyZUpMcm9PX2Rxc2tRZVdMV0lvaUpCQnZESE0yWnFleTY3QnNUQ0Y2Qm9zV0t3NGNTUEZuOTBsb3BnY1VjSGVGdDdRdDdDUWphTFJ5bUg2Y1VlLWt3bzQyMGQ5VXBkazZkUFluaHdOTWZaYzUwZw?oc=5"
+                      },
+                      {
+                        "title": "HAL Expects 12 More GE F404 Engines by December to Accelerate Tejas Mk1A Fighter Jet Schedule - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Tue, 29 Sep 2026 07:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNaVcydFRZb25ES1RPTFg1OTJFZFRUQkV2a2RnUFllTWJxMGdhVi1kbEZjYmhoRmhZTmxmNHJsWFF6Q2FiVXRuTFcyUHUtSEljVWt6OC01RFBfMUx4Tk9mZmZsSzBVdTkzaDFXeEs1RTFxWTFrVWVSTzhRd1BuOGtfTnd6WnFVY3RTTmREb3pkaVZ4Wm15Wkgtb3NLZTB3Q181QVRaQzhqSlQwbFNpWkthZUYzWXJNdTloLXM5VE9MbUtOZ0p6VWc?oc=5"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "text": "**Can Kaveri reduce Tejas's dependence on US engines?**\n\n1. **Current Dependency:** The Tejas Mk1 and Mk1A rely entirely on the US-origin **GE F404-IN20** engine (84 kN afterburning thrust), while the planned Tejas Mk2 depends on the **GE F414-INS6** (98 kN) [lookup_engine]. Delays in GE engine deliveries have directly bottlenecked Tejas Mk1A handovers to the IAF [lookup_engine].\n2. **Kaveri Status & Thrust Gap:** The GTRE Kaveri engine programme achieved around 70–73 kN afterburning thrust in past test campaigns [get_kaveri_milestones]. Against the Tejas Mk1/Mk1A's 84 kN requirement, the Kaveri has an absolute thrust gap of **11 kN** (achieving ~86.9% of the required target, or a **13.1% shortfall**) [calculate_gap].\n3. **Recent Developments:** Although recent reports (late 2026) confirm that the IAF has lent a Tejas fighter to DRDO to flight-test the indigenous Kaveri engine [search_news], the Kaveri has never been certified for the Tejas [get_kaveri_milestones]. It is currently being pursued primarily in dry derivative variants for unmanned platforms rather than as a near-term powerplant for the Tejas fleet [get_kaveri_milestones]. \n\n**VERDICT:** **No** (Confidence: **High**)\n*While flight-testing on a Tejas testbed has begun [search_news], the Kaveri engine cannot currently replace US engines on the Tejas due to insufficient thrust, a lack of flight certification, and a multi-decade development lag [get_kaveri_milestones].*",
+                "thoughtSignature": "EqQBCqEBAVjVB3tQHL+p5+Suo6ryrsHWWrqTJgNlZGUVhppEJa9jTveoHZNRuvfjKzU4IJmRmaBjPCFZwGNZHAGaSpM40bTNq75Ah31s0MIt6FpM5/gT+gdSc3FOS6xTQEBOqOv5LIfy65tgcmfIBy+GJbLiTVaA7f5HGr45GHvBB3NXjO/WbmdVreIkmLvO4g6eukmqGoV0rTWFJ3WJeFwYCPP77m0="
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "lookup_engine",
+                "description": "Look up which engine powers a Tejas variant: supplier, thrust, orders, deliveries, dates and dependency notes (from local public-info data).",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "aircraft": {
+                      "type": "string",
+                      "enum": [
+                        "Tejas Mk1",
+                        "Tejas Mk1A",
+                        "Tejas Mk2"
+                      ],
+                      "description": "Tejas variant"
+                    }
+                  },
+                  "required": [
+                    "aircraft"
+                  ]
+                }
+              },
+              {
+                "name": "get_kaveri_milestones",
+                "description": "Get the Kaveri engine programme status: test history, thrust achieved vs target (kN), partnerships, current direction and sources.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              },
+              {
+                "name": "calculate_gap",
+                "description": "Compute the gap between a current value and a target (e.g. thrust in kN): absolute gap, percent of target achieved, percent shortfall.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "current": {
+                      "type": "number",
+                      "description": "Current/achieved value (kN)"
+                    },
+                    "target": {
+                      "type": "number",
+                      "description": "Target/required value (kN), must be > 0"
+                    }
+                  },
+                  "required": [
+                    "current",
+                    "target"
+                  ]
+                }
+              },
+              {
+                "name": "search_news",
+                "description": "Search recent news headlines (Google News RSS) on a topic. Returns up to 6 items with title, source, date, link.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "topic": {
+                      "type": "string",
+                      "description": "Search phrase, e.g. \"Tejas F404 engine delivery\""
+                    },
+                    "days": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 90,
+                      "description": "Look-back window in days (1-90, default 30)"
+                    }
+                  },
+                  "required": [
+                    "topic"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "functionCall": {
+                    "name": "lookup_engine",
+                    "args": {
+                      "aircraft": "Tejas Mk1"
+                    },
+                    "id": "call_1610237687454141823"
+                  },
+                  "thoughtSignature": "EqQBCqEBAVjVB3uCOSBo3ztlICDEQFzlK+Nu0fSK+MpunJXU7kcBzS0iZhilbX20yJZaFJqsOUfvs9uJk1mQhaXkMivGmeFui4PGHAc+aWE4LWVJQxvITNUCYeZSP0tIR2IX3762+GKI7y1hjM24EALsUTDjQLx78PH3dGJmGf+/ek53Wd/T5RO/YN8U1A56wDwzBfSQxYht/xne79j2ky/b/ax/qQg="
+                },
+                {
+                  "functionCall": {
+                    "name": "lookup_engine",
+                    "args": {
+                      "aircraft": "Tejas Mk1A"
+                    },
+                    "id": "call_1610237687454138420"
+                  }
+                },
+                {
+                  "functionCall": {
+                    "name": "lookup_engine",
+                    "args": {
+                      "aircraft": "Tejas Mk2"
+                    },
+                    "id": "call_1610237687454139113"
+                  }
+                },
+                {
+                  "functionCall": {
+                    "name": "get_kaveri_milestones",
+                    "args": {},
+                    "id": "call_1610237687454139806"
+                  }
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0,
+            "finishMessage": "Model generated function call(s)."
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 547,
+          "candidatesTokenCount": 72,
+          "totalTokenCount": 619,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 547
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "ALAoa7-3JufHxdIPl8CHkA0"
+      }
+    },
+    {
+      "step": 2,
+      "request": {
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You are an Engine Supply Risk analyst for Indian fighter jets (Tejas), using public information only.\nBe concise. Use the tools to get facts; never invent numbers. Cite which tool gave each fact, e.g. (lookup_engine).\nFor questions about supply risk or dependence, also call search_news for recent developments (use days=30 to 90) before giving your verdict. When comparing engines, use calculate_gap (Kaveri best thrust vs the thrust of the engine it would replace) rather than doing the maths yourself.\nIf a tool returns an error, read it and retry with corrected arguments.\nEnd with a clear VERDICT and a confidence level (low/medium/high)."
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Can Kaveri reduce Tejas's dependence on US engines?"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "lookup_engine",
+                  "args": {
+                    "aircraft": "Tejas Mk1"
+                  },
+                  "id": "call_1610237687454141823"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3uCOSBo3ztlICDEQFzlK+Nu0fSK+MpunJXU7kcBzS0iZhilbX20yJZaFJqsOUfvs9uJk1mQhaXkMivGmeFui4PGHAc+aWE4LWVJQxvITNUCYeZSP0tIR2IX3762+GKI7y1hjM24EALsUTDjQLx78PH3dGJmGf+/ek53Wd/T5RO/YN8U1A56wDwzBfSQxYht/xne79j2ky/b/ax/qQg="
+              },
+              {
+                "functionCall": {
+                  "name": "lookup_engine",
+                  "args": {
+                    "aircraft": "Tejas Mk1A"
+                  },
+                  "id": "call_1610237687454138420"
+                }
+              },
+              {
+                "functionCall": {
+                  "name": "lookup_engine",
+                  "args": {
+                    "aircraft": "Tejas Mk2"
+                  },
+                  "id": "call_1610237687454139113"
+                }
+              },
+              {
+                "functionCall": {
+                  "name": "get_kaveri_milestones",
+                  "args": {},
+                  "id": "call_1610237687454139806"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "lookup_engine",
+                  "response": {
+                    "ok": true,
+                    "aircraft": "Tejas Mk1",
+                    "engine": "GE F404-IN20",
+                    "supplier": "General Electric (USA)",
+                    "thrust_kn_afterburning": 84,
+                    "orders": "Initial-batch/LSP Mk1 fleet is small (~40 aircraft ordered in total with IOC/FOC variants)",
+                    "deliveries": "Flying with F404-IN20 engines delivered under earlier contracts",
+                    "dates": "Mk1 inducted by IAF from 2016 (IOC 2015, FOC 2019)",
+                    "dependency": "Fully dependent on US-origin F404 engine; no Indian engine in service.",
+                    "confidence": "medium",
+                    "sources": [
+                      "Public reporting: HAL / MoD press releases; Indian defence media"
+                    ],
+                    "note": "Approximate figures from public reporting; verify before relying"
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "lookup_engine",
+                  "response": {
+                    "ok": true,
+                    "aircraft": "Tejas Mk1A",
+                    "engine": "GE F404-IN20",
+                    "supplier": "General Electric (USA)",
+                    "thrust_kn_afterburning": 84,
+                    "orders": "2021 contract: 99 F404-IN20 engines (~USD 716M) for 83 Mk1A; further 113 F404 engines reported ordered in late 2025 for 97 Mk1A",
+                    "engines_ordered_total": 212,
+                    "deliveries": "Deliveries reported delayed versus original schedule (GE supply-chain issues); exact delivered count not firmly public",
+                    "dates": "First contract Nov 2021 (HAL-GE); further order reported late 2025",
+                    "dependency": "Entirely dependent on GE F404 supply; delays have held up Mk1A deliveries to IAF.",
+                    "confidence": "medium",
+                    "sources": [
+                      "Public reporting: HAL-GE contract news (2021)",
+                      "Defence media reports (late 2025) on 113-engine order"
+                    ],
+                    "note": "Approximate figures from public reporting; verify before relying"
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "lookup_engine",
+                  "response": {
+                    "ok": true,
+                    "aircraft": "Tejas Mk2",
+                    "engine": "GE F414-INS6",
+                    "supplier": "General Electric (USA), with planned HAL-GE co-production",
+                    "thrust_kn_afterburning": 98,
+                    "orders": "No production engine order known; HAL-GE co-production/technology-transfer deal under negotiation",
+                    "deliveries": "None; aircraft still in development",
+                    "dates": "HAL-GE MoU June 2023; deal negotiation ongoing as of latest reports",
+                    "dependency": "Planned on US F414; local co-production would reduce but not remove dependency.",
+                    "confidence": "low-medium",
+                    "sources": [
+                      "Public reporting: June 2023 GE-HAL MoU coverage",
+                      "Defence media on F414 negotiations"
+                    ],
+                    "note": "Approximate figures from public reporting; verify before relying"
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "get_kaveri_milestones",
+                  "response": {
+                    "ok": true,
+                    "note": "Approximate figures from public reporting; verify before relying",
+                    "program": "Kaveri (GTX-35VS), GTRE/DRDO",
+                    "thrust_kn": {
+                      "target_afterburning": 81,
+                      "target_dry": 51,
+                      "achieved_afterburning_range": [
+                        70,
+                        73
+                      ],
+                      "achieved_afterburning_best": 73,
+                      "confidence": "medium",
+                      "source": "Public reporting on GTRE tests incl. high-altitude tests in Russia (Gromov Flight Research Institute)"
+                    },
+                    "tests": [
+                      {
+                        "when": "2000s-2010s",
+                        "what": "Ground and high-altitude tests in Russia reaching roughly 70-73 kN wet",
+                        "source": "Public reporting; exact dates uncertain"
+                      }
+                    ],
+                    "certification_for_tejas": "Never certified or cleared for Tejas; Tejas Mk1/Mk1A fly on F404.",
+                    "current_direction": {
+                      "summary": "Pursued as a dry derivative (~46-49 kN) for unmanned combat aircraft",
+                      "dry_derivative_thrust_kn": [
+                        46,
+                        49
+                      ],
+                      "confidence": "medium",
+                      "source": "Public reporting on DRDO plans (2024-2025)"
+                    },
+                    "partnerships": [
+                      {
+                        "partner": "Safran (France)",
+                        "what": "Reported talks (2025) on a higher-thrust engine for AMCA",
+                        "confidence": "low-medium",
+                        "source": "Defence media reports 2025"
+                      }
+                    ],
+                    "status": "Not a near-term replacement for F404/F414 on Tejas"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "calculate_gap",
+                  "args": {
+                    "target": 84,
+                    "current": 73
+                  },
+                  "id": "call_17808991529204662143"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3vT7SgoEWeOwKrYOWn1FiiTD/ItrSJufxDMU1fbKr0bswZ7sb3jcNLvw9NKhBvYYAoJJ6XR63TczaN5g3raQpEm13Axk5SebQCYGpGahlL0pZPOvv9Iq+yHYiPddpvkZCivaCIABxAe4FMcHCOYsTSGcba6H734yBXlGZ5UPnsKPw85cn/4BxwbPiuDWNBZNspvKdd0O81V31fO18U="
+              },
+              {
+                "functionCall": {
+                  "name": "search_news",
+                  "args": {
+                    "days": 90,
+                    "topic": "Kaveri engine Tejas supply risk"
+                  },
+                  "id": "call_17808991529204658510"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "calculate_gap",
+                  "response": {
+                    "ok": true,
+                    "current": 73,
+                    "target": 84,
+                    "gap": 11,
+                    "percent_of_target_achieved": 86.9,
+                    "percent_shortfall": 13.1,
+                    "note": "Values are assumed to be in kN (thrust). A negative gap means current exceeds target."
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "search_news",
+                  "response": {
+                    "ok": true,
+                    "topic": "Kaveri engine Tejas supply risk",
+                    "days": 90,
+                    "count": 6,
+                    "items": [
+                      {
+                        "title": "IAF has lent DRDO a Tejas fighter to test indigenous Kaveri jet engine: Air Force Chief - India Today",
+                        "source": "India Today",
+                        "date": "Mon, 07 Dec 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRnl1M3RGV1VUQXVfcHpTenFoNjhkUWJ1Rk9FSzZDQnVKTll1Mk1oZnpEblp6dkhuWVFIZERxMGhWdFpjY0U0SU4wY255TnFmdWRNZU1NNFg5YjI0b1F3X0NFTGN6cFo1YnF4RlZZQlhMbkJ0dzFJWFpNbG56OGJNa0NfNi1FRFpGT0FEQklpYWZsb2x3eEthZF9hQUR2REtIX011S1FCZlZvakhEaGtub25rcDRRcGFxRms3NUVKdkxPUVlEaTFHcUF4RC1nd1RWVDdGV1p3WnhjRGtUUnBB0gHkAUFVX3lxTE1pdW9aYTVNeS16a283aWQ1V1lNZkJFUzJaNVZjOVM4T08yYjczLXBXZHV3bUszZFhycEp0SEd0ZHU0UFZURGZiWHpRZU10R1ZpcHY4QXBtandFVUxuUFhaNVdpZXB1RGgtYVgtTjE4YzV5clhXd21VRU5vTjFVTUlkWTh2ekVuTVBMSDNlalh6NWRBcXllYVpGX1dHMVNYblBYVS1fOXM5RS1taHI2V0trSXczUk9ZUW55M0k4M0hoQVVfNDdiY29SbFllV1pWVE4tTHZhVEh4OFRTTXk3M0lXSjBTXw?oc=5"
+                      },
+                      {
+                        "title": "We’ve lent DRDO a Tejas fighter to test desi Kaveri jet engine: IAF chief - The Times of India",
+                        "source": "The Times of India",
+                        "date": "Tue, 08 Dec 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQeFJQcGdUS21CNXpzNFVrM1NhaTlLR2RFUlRxUGFzV2hWVHhfanlheGY2MTY5UGNpQ28zc3VGSTdtckRpOVJ6OWJXWndfVW5FRHNxbjhJZURSRnF2b2RVVWtla3ZseGpUSk91NzkyM2NSc3pyWVVmdTZqVGNpSlpRQTZadGh4eVdMSGpLS20tejh5eThPWXdKV29DZWRLMzdLVzk1RERjWlJhanlNdWkwWTd2RFFISnNNaUd6WXpQOU52TzNmd29VNVJrSmgxLVFjQ05GUGdjMjE2aUZUYUdj0gHkAUFVX3lxTE5UQzBrb3RxNmNKaXpqN1F2NUpRUndscXNPR1pFZEpWWHVvR011LUFNQTktUXZWM1d3cm15V0R3VDhvTkFLbXpZZEs4RXZ3SmJwZ1htTDduVDJOQ1FpWDhXbkc1WEo1Nm92Yy1wcXhDMDVJNExxZmlBV0QtWVVxY3ByN25PSjRaTWFERE95QjAzbVVlaWtCZlp5QnRBLXVzNkJ0TnVWSTlOc1FVWFE4ck5ibVlXb3R5aXhReTk1b002S1BhSWlINkxKUjFzOVJWLUdveDMxM0xXRkRHeEU2blN5b3R3NQ?oc=5"
+                      },
+                      {
+                        "title": "Opinion - How Over-Reliance on US Engines Puts Tejas Mk1A, Mk2, and AMCA at Risk Without Domestic or Diversified Alternatives - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Tue, 01 Dec 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPV1MwRnh2em1zVjdrZjBwUkFkVDdUNEtGdVdIVUJzMjl6SVdFVk9uYnJ1MktTTEtUTWhJMzdBS3FiSWJwcVVpZkliVjZTWjJFeE1WWHR5cThqcjVLMmk4RDFyMXJ2cjJqNE1taVBrTlFHTjU4dTAyMkZfNmM4M0pMMjQ1M0NzMDNVaVR4cmI1bzhLaGlJRDZKcGthUkVNcHQ2VUdiQ08zNmR1ZkpwQ2lqTDFGdTNqTEREX3AtdXYwNDJxOUR4TGllU1l6LUd6TUV3ZUJvVHZWcTNCSVdwUWw1OQ?oc=5"
+                      },
+                      {
+                        "title": "Delinking Kaveri From Tejas Was a Critical Mistake That Derailed Indigenous Engine Development, Claims Former Scientist - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Wed, 07 Oct 2026 07:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNeDhCRVlzRHdnbUtoNzR4blRLWFNQSUZZX1ZaVExRaDMtZ0h1YUY4Ym9ld0hCejFwS01acWxwWFZzVFo0MWtKSkx0T0JqWlhLZ0d5a1pnN09tUXNXYkk3OVBMWnRobUFGcjA0M3FocHFpbGtpck8yV0dJS0ExdzVsYWE1Ulg2UllBMXE3aC1yOGY5bHJyalR6NV96OVU1c0k0NllHTG9FWlVEUUpoUVJDYWhSR0pXOXJMalR6d1R3Skx2S0VodEt4ZDhwVUFqZGpPUEZIZ3d6VXZ4bWtKdjRrNDRYdGtJWlk?oc=5"
+                      },
+                      {
+                        "title": "Why India Chose GE Over Russian Engines for Tejas Jets? And Why Indigenisation Remains the Only Real Solution? - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Wed, 11 Nov 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZHRKMWNTY3pvaDFwd19MRUhyQW12c2E5YlVNcnNTTktwaF9sdkttY0l5cDFNY0lDZWlfVldpVFZqc0ZQYzgyRzhMTFhPRXdEVjRFVWt0Und1OGZjMnYxcEk2V2FPWjNvamF1dzgyZUpMcm9PX2Rxc2tRZVdMV0lvaUpCQnZESE0yWnFleTY3QnNUQ0Y2Qm9zV0t3NGNTUEZuOTBsb3BnY1VjSGVGdDdRdDdDUWphTFJ5bUg2Y1VlLWt3bzQyMGQ5VXBkazZkUFluaHdOTWZaYzUwZw?oc=5"
+                      },
+                      {
+                        "title": "HAL Expects 12 More GE F404 Engines by December to Accelerate Tejas Mk1A Fighter Jet Schedule - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Tue, 29 Sep 2026 07:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNaVcydFRZb25ES1RPTFg1OTJFZFRUQkV2a2RnUFllTWJxMGdhVi1kbEZjYmhoRmhZTmxmNHJsWFF6Q2FiVXRuTFcyUHUtSEljVWt6OC01RFBfMUx4Tk9mZmZsSzBVdTkzaDFXeEs1RTFxWTFrVWVSTzhRd1BuOGtfTnd6WnFVY3RTTmREb3pkaVZ4Wm15Wkgtb3NLZTB3Q181QVRaQzhqSlQwbFNpWkthZUYzWXJNdTloLXM5VE9MbUtOZ0p6VWc?oc=5"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "text": "**Can Kaveri reduce Tejas's dependence on US engines?**\n\n1. **Current Dependency:** The Tejas Mk1 and Mk1A rely entirely on the US-origin **GE F404-IN20** engine (84 kN afterburning thrust), while the planned Tejas Mk2 depends on the **GE F414-INS6** (98 kN) [lookup_engine]. Delays in GE engine deliveries have directly bottlenecked Tejas Mk1A handovers to the IAF [lookup_engine].\n2. **Kaveri Status & Thrust Gap:** The GTRE Kaveri engine programme achieved around 70–73 kN afterburning thrust in past test campaigns [get_kaveri_milestones]. Against the Tejas Mk1/Mk1A's 84 kN requirement, the Kaveri has an absolute thrust gap of **11 kN** (achieving ~86.9% of the required target, or a **13.1% shortfall**) [calculate_gap].\n3. **Recent Developments:** Although recent reports (late 2026) confirm that the IAF has lent a Tejas fighter to DRDO to flight-test the indigenous Kaveri engine [search_news], the Kaveri has never been certified for the Tejas [get_kaveri_milestones]. It is currently being pursued primarily in dry derivative variants for unmanned platforms rather than as a near-term powerplant for the Tejas fleet [get_kaveri_milestones]. \n\n**VERDICT:** **No** (Confidence: **High**)\n*While flight-testing on a Tejas testbed has begun [search_news], the Kaveri engine cannot currently replace US engines on the Tejas due to insufficient thrust, a lack of flight certification, and a multi-decade development lag [get_kaveri_milestones].*",
+                "thoughtSignature": "EqQBCqEBAVjVB3tQHL+p5+Suo6ryrsHWWrqTJgNlZGUVhppEJa9jTveoHZNRuvfjKzU4IJmRmaBjPCFZwGNZHAGaSpM40bTNq75Ah31s0MIt6FpM5/gT+gdSc3FOS6xTQEBOqOv5LIfy65tgcmfIBy+GJbLiTVaA7f5HGr45GHvBB3NXjO/WbmdVreIkmLvO4g6eukmqGoV0rTWFJ3WJeFwYCPP77m0="
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "lookup_engine",
+                "description": "Look up which engine powers a Tejas variant: supplier, thrust, orders, deliveries, dates and dependency notes (from local public-info data).",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "aircraft": {
+                      "type": "string",
+                      "enum": [
+                        "Tejas Mk1",
+                        "Tejas Mk1A",
+                        "Tejas Mk2"
+                      ],
+                      "description": "Tejas variant"
+                    }
+                  },
+                  "required": [
+                    "aircraft"
+                  ]
+                }
+              },
+              {
+                "name": "get_kaveri_milestones",
+                "description": "Get the Kaveri engine programme status: test history, thrust achieved vs target (kN), partnerships, current direction and sources.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              },
+              {
+                "name": "calculate_gap",
+                "description": "Compute the gap between a current value and a target (e.g. thrust in kN): absolute gap, percent of target achieved, percent shortfall.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "current": {
+                      "type": "number",
+                      "description": "Current/achieved value (kN)"
+                    },
+                    "target": {
+                      "type": "number",
+                      "description": "Target/required value (kN), must be > 0"
+                    }
+                  },
+                  "required": [
+                    "current",
+                    "target"
+                  ]
+                }
+              },
+              {
+                "name": "search_news",
+                "description": "Search recent news headlines (Google News RSS) on a topic. Returns up to 6 items with title, source, date, link.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "topic": {
+                      "type": "string",
+                      "description": "Search phrase, e.g. \"Tejas F404 engine delivery\""
+                    },
+                    "days": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 90,
+                      "description": "Look-back window in days (1-90, default 30)"
+                    }
+                  },
+                  "required": [
+                    "topic"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "functionCall": {
+                    "name": "calculate_gap",
+                    "args": {
+                      "target": 84,
+                      "current": 73
+                    },
+                    "id": "call_17808991529204662143"
+                  },
+                  "thoughtSignature": "EqQBCqEBAVjVB3vT7SgoEWeOwKrYOWn1FiiTD/ItrSJufxDMU1fbKr0bswZ7sb3jcNLvw9NKhBvYYAoJJ6XR63TczaN5g3raQpEm13Axk5SebQCYGpGahlL0pZPOvv9Iq+yHYiPddpvkZCivaCIABxAe4FMcHCOYsTSGcba6H734yBXlGZ5UPnsKPw85cn/4BxwbPiuDWNBZNspvKdd0O81V31fO18U="
+                },
+                {
+                  "functionCall": {
+                    "name": "search_news",
+                    "args": {
+                      "days": 90,
+                      "topic": "Kaveri engine Tejas supply risk"
+                    },
+                    "id": "call_17808991529204658510"
+                  }
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0,
+            "finishMessage": "Model generated function call(s)."
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 1650,
+          "candidatesTokenCount": 48,
+          "totalTokenCount": 1698,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1650
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "AbAoa7GsFo7f0_gP19KWeA"
+      }
+    },
+    {
+      "step": 3,
+      "request": {
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You are an Engine Supply Risk analyst for Indian fighter jets (Tejas), using public information only.\nBe concise. Use the tools to get facts; never invent numbers. Cite which tool gave each fact, e.g. (lookup_engine).\nFor questions about supply risk or dependence, also call search_news for recent developments (use days=30 to 90) before giving your verdict. When comparing engines, use calculate_gap (Kaveri best thrust vs the thrust of the engine it would replace) rather than doing the maths yourself.\nIf a tool returns an error, read it and retry with corrected arguments.\nEnd with a clear VERDICT and a confidence level (low/medium/high)."
+            }
+          ]
+        },
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Can Kaveri reduce Tejas's dependence on US engines?"
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "lookup_engine",
+                  "args": {
+                    "aircraft": "Tejas Mk1"
+                  },
+                  "id": "call_1610237687454141823"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3uCOSBo3ztlICDEQFzlK+Nu0fSK+MpunJXU7kcBzS0iZhilbX20yJZaFJqsOUfvs9uJk1mQhaXkMivGmeFui4PGHAc+aWE4LWVJQxvITNUCYeZSP0tIR2IX3762+GKI7y1hjM24EALsUTDjQLx78PH3dGJmGf+/ek53Wd/T5RO/YN8U1A56wDwzBfSQxYht/xne79j2ky/b/ax/qQg="
+              },
+              {
+                "functionCall": {
+                  "name": "lookup_engine",
+                  "args": {
+                    "aircraft": "Tejas Mk1A"
+                  },
+                  "id": "call_1610237687454138420"
+                }
+              },
+              {
+                "functionCall": {
+                  "name": "lookup_engine",
+                  "args": {
+                    "aircraft": "Tejas Mk2"
+                  },
+                  "id": "call_1610237687454139113"
+                }
+              },
+              {
+                "functionCall": {
+                  "name": "get_kaveri_milestones",
+                  "args": {},
+                  "id": "call_1610237687454139806"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "lookup_engine",
+                  "response": {
+                    "ok": true,
+                    "aircraft": "Tejas Mk1",
+                    "engine": "GE F404-IN20",
+                    "supplier": "General Electric (USA)",
+                    "thrust_kn_afterburning": 84,
+                    "orders": "Initial-batch/LSP Mk1 fleet is small (~40 aircraft ordered in total with IOC/FOC variants)",
+                    "deliveries": "Flying with F404-IN20 engines delivered under earlier contracts",
+                    "dates": "Mk1 inducted by IAF from 2016 (IOC 2015, FOC 2019)",
+                    "dependency": "Fully dependent on US-origin F404 engine; no Indian engine in service.",
+                    "confidence": "medium",
+                    "sources": [
+                      "Public reporting: HAL / MoD press releases; Indian defence media"
+                    ],
+                    "note": "Approximate figures from public reporting; verify before relying"
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "lookup_engine",
+                  "response": {
+                    "ok": true,
+                    "aircraft": "Tejas Mk1A",
+                    "engine": "GE F404-IN20",
+                    "supplier": "General Electric (USA)",
+                    "thrust_kn_afterburning": 84,
+                    "orders": "2021 contract: 99 F404-IN20 engines (~USD 716M) for 83 Mk1A; further 113 F404 engines reported ordered in late 2025 for 97 Mk1A",
+                    "engines_ordered_total": 212,
+                    "deliveries": "Deliveries reported delayed versus original schedule (GE supply-chain issues); exact delivered count not firmly public",
+                    "dates": "First contract Nov 2021 (HAL-GE); further order reported late 2025",
+                    "dependency": "Entirely dependent on GE F404 supply; delays have held up Mk1A deliveries to IAF.",
+                    "confidence": "medium",
+                    "sources": [
+                      "Public reporting: HAL-GE contract news (2021)",
+                      "Defence media reports (late 2025) on 113-engine order"
+                    ],
+                    "note": "Approximate figures from public reporting; verify before relying"
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "lookup_engine",
+                  "response": {
+                    "ok": true,
+                    "aircraft": "Tejas Mk2",
+                    "engine": "GE F414-INS6",
+                    "supplier": "General Electric (USA), with planned HAL-GE co-production",
+                    "thrust_kn_afterburning": 98,
+                    "orders": "No production engine order known; HAL-GE co-production/technology-transfer deal under negotiation",
+                    "deliveries": "None; aircraft still in development",
+                    "dates": "HAL-GE MoU June 2023; deal negotiation ongoing as of latest reports",
+                    "dependency": "Planned on US F414; local co-production would reduce but not remove dependency.",
+                    "confidence": "low-medium",
+                    "sources": [
+                      "Public reporting: June 2023 GE-HAL MoU coverage",
+                      "Defence media on F414 negotiations"
+                    ],
+                    "note": "Approximate figures from public reporting; verify before relying"
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "get_kaveri_milestones",
+                  "response": {
+                    "ok": true,
+                    "note": "Approximate figures from public reporting; verify before relying",
+                    "program": "Kaveri (GTX-35VS), GTRE/DRDO",
+                    "thrust_kn": {
+                      "target_afterburning": 81,
+                      "target_dry": 51,
+                      "achieved_afterburning_range": [
+                        70,
+                        73
+                      ],
+                      "achieved_afterburning_best": 73,
+                      "confidence": "medium",
+                      "source": "Public reporting on GTRE tests incl. high-altitude tests in Russia (Gromov Flight Research Institute)"
+                    },
+                    "tests": [
+                      {
+                        "when": "2000s-2010s",
+                        "what": "Ground and high-altitude tests in Russia reaching roughly 70-73 kN wet",
+                        "source": "Public reporting; exact dates uncertain"
+                      }
+                    ],
+                    "certification_for_tejas": "Never certified or cleared for Tejas; Tejas Mk1/Mk1A fly on F404.",
+                    "current_direction": {
+                      "summary": "Pursued as a dry derivative (~46-49 kN) for unmanned combat aircraft",
+                      "dry_derivative_thrust_kn": [
+                        46,
+                        49
+                      ],
+                      "confidence": "medium",
+                      "source": "Public reporting on DRDO plans (2024-2025)"
+                    },
+                    "partnerships": [
+                      {
+                        "partner": "Safran (France)",
+                        "what": "Reported talks (2025) on a higher-thrust engine for AMCA",
+                        "confidence": "low-medium",
+                        "source": "Defence media reports 2025"
+                      }
+                    ],
+                    "status": "Not a near-term replacement for F404/F414 on Tejas"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "functionCall": {
+                  "name": "calculate_gap",
+                  "args": {
+                    "target": 84,
+                    "current": 73
+                  },
+                  "id": "call_17808991529204662143"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3vT7SgoEWeOwKrYOWn1FiiTD/ItrSJufxDMU1fbKr0bswZ7sb3jcNLvw9NKhBvYYAoJJ6XR63TczaN5g3raQpEm13Axk5SebQCYGpGahlL0pZPOvv9Iq+yHYiPddpvkZCivaCIABxAe4FMcHCOYsTSGcba6H734yBXlGZ5UPnsKPw85cn/4BxwbPiuDWNBZNspvKdd0O81V31fO18U="
+              },
+              {
+                "functionCall": {
+                  "name": "search_news",
+                  "args": {
+                    "days": 90,
+                    "topic": "Kaveri engine Tejas supply risk"
+                  },
+                  "id": "call_17808991529204658510"
+                }
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "parts": [
+              {
+                "functionResponse": {
+                  "name": "calculate_gap",
+                  "response": {
+                    "ok": true,
+                    "current": 73,
+                    "target": 84,
+                    "gap": 11,
+                    "percent_of_target_achieved": 86.9,
+                    "percent_shortfall": 13.1,
+                    "note": "Values are assumed to be in kN (thrust). A negative gap means current exceeds target."
+                  }
+                }
+              },
+              {
+                "functionResponse": {
+                  "name": "search_news",
+                  "response": {
+                    "ok": true,
+                    "topic": "Kaveri engine Tejas supply risk",
+                    "days": 90,
+                    "count": 6,
+                    "items": [
+                      {
+                        "title": "IAF has lent DRDO a Tejas fighter to test indigenous Kaveri jet engine: Air Force Chief - India Today",
+                        "source": "India Today",
+                        "date": "Mon, 07 Dec 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQRnl1M3RGV1VUQXVfcHpTenFoNjhkUWJ1Rk9FSzZDQnVKTll1Mk1oZnpEblp6dkhuWVFIZERxMGhWdFpjY0U0SU4wY255TnFmdWRNZU1NNFg5YjI0b1F3X0NFTGN6cFo1YnF4RlZZQlhMbkJ0dzFJWFpNbG56OGJNa0NfNi1FRFpGT0FEQklpYWZsb2x3eEthZF9hQUR2REtIX011S1FCZlZvakhEaGtub25rcDRRcGFxRms3NUVKdkxPUVlEaTFHcUF4RC1nd1RWVDdGV1p3WnhjRGtUUnBB0gHkAUFVX3lxTE1pdW9aYTVNeS16a283aWQ1V1lNZkJFUzJaNVZjOVM4T08yYjczLXBXZHV3bUszZFhycEp0SEd0ZHU0UFZURGZiWHpRZU10R1ZpcHY4QXBtandFVUxuUFhaNVdpZXB1RGgtYVgtTjE4YzV5clhXd21VRU5vTjFVTUlkWTh2ekVuTVBMSDNlalh6NWRBcXllYVpGX1dHMVNYblBYVS1fOXM5RS1taHI2V0trSXczUk9ZUW55M0k4M0hoQVVfNDdiY29SbFllV1pWVE4tTHZhVEh4OFRTTXk3M0lXSjBTXw?oc=5"
+                      },
+                      {
+                        "title": "We’ve lent DRDO a Tejas fighter to test desi Kaveri jet engine: IAF chief - The Times of India",
+                        "source": "The Times of India",
+                        "date": "Tue, 08 Dec 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQeFJQcGdUS21CNXpzNFVrM1NhaTlLR2RFUlRxUGFzV2hWVHhfanlheGY2MTY5UGNpQ28zc3VGSTdtckRpOVJ6OWJXWndfVW5FRHNxbjhJZURSRnF2b2RVVWtla3ZseGpUSk91NzkyM2NSc3pyWVVmdTZqVGNpSlpRQTZadGh4eVdMSGpLS20tejh5eThPWXdKV29DZWRLMzdLVzk1RERjWlJhanlNdWkwWTd2RFFISnNNaUd6WXpQOU52TzNmd29VNVJrSmgxLVFjQ05GUGdjMjE2aUZUYUdj0gHkAUFVX3lxTE5UQzBrb3RxNmNKaXpqN1F2NUpRUndscXNPR1pFZEpWWHVvR011LUFNQTktUXZWM1d3cm15V0R3VDhvTkFLbXpZZEs4RXZ3SmJwZ1htTDduVDJOQ1FpWDhXbkc1WEo1Nm92Yy1wcXhDMDVJNExxZmlBV0QtWVVxY3ByN25PSjRaTWFERE95QjAzbVVlaWtCZlp5QnRBLXVzNkJ0TnVWSTlOc1FVWFE4ck5ibVlXb3R5aXhReTk1b002S1BhSWlINkxKUjFzOVJWLUdveDMxM0xXRkRHeEU2blN5b3R3NQ?oc=5"
+                      },
+                      {
+                        "title": "Opinion - How Over-Reliance on US Engines Puts Tejas Mk1A, Mk2, and AMCA at Risk Without Domestic or Diversified Alternatives - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Tue, 01 Dec 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPV1MwRnh2em1zVjdrZjBwUkFkVDdUNEtGdVdIVUJzMjl6SVdFVk9uYnJ1MktTTEtUTWhJMzdBS3FiSWJwcVVpZkliVjZTWjJFeE1WWHR5cThqcjVLMmk4RDFyMXJ2cjJqNE1taVBrTlFHTjU4dTAyMkZfNmM4M0pMMjQ1M0NzMDNVaVR4cmI1bzhLaGlJRDZKcGthUkVNcHQ2VUdiQ08zNmR1ZkpwQ2lqTDFGdTNqTEREX3AtdXYwNDJxOUR4TGllU1l6LUd6TUV3ZUJvVHZWcTNCSVdwUWw1OQ?oc=5"
+                      },
+                      {
+                        "title": "Delinking Kaveri From Tejas Was a Critical Mistake That Derailed Indigenous Engine Development, Claims Former Scientist - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Wed, 07 Oct 2026 07:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNeDhCRVlzRHdnbUtoNzR4blRLWFNQSUZZX1ZaVExRaDMtZ0h1YUY4Ym9ld0hCejFwS01acWxwWFZzVFo0MWtKSkx0T0JqWlhLZ0d5a1pnN09tUXNXYkk3OVBMWnRobUFGcjA0M3FocHFpbGtpck8yV0dJS0ExdzVsYWE1Ulg2UllBMXE3aC1yOGY5bHJyalR6NV96OVU1c0k0NllHTG9FWlVEUUpoUVJDYWhSR0pXOXJMalR6d1R3Skx2S0VodEt4ZDhwVUFqZGpPUEZIZ3d6VXZ4bWtKdjRrNDRYdGtJWlk?oc=5"
+                      },
+                      {
+                        "title": "Why India Chose GE Over Russian Engines for Tejas Jets? And Why Indigenisation Remains the Only Real Solution? - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Wed, 11 Nov 2026 08:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZHRKMWNTY3pvaDFwd19MRUhyQW12c2E5YlVNcnNTTktwaF9sdkttY0l5cDFNY0lDZWlfVldpVFZqc0ZQYzgyRzhMTFhPRXdEVjRFVWt0Und1OGZjMnYxcEk2V2FPWjNvamF1dzgyZUpMcm9PX2Rxc2tRZVdMV0lvaUpCQnZESE0yWnFleTY3QnNUQ0Y2Qm9zV0t3NGNTUEZuOTBsb3BnY1VjSGVGdDdRdDdDUWphTFJ5bUg2Y1VlLWt3bzQyMGQ5VXBkazZkUFluaHdOTWZaYzUwZw?oc=5"
+                      },
+                      {
+                        "title": "HAL Expects 12 More GE F404 Engines by December to Accelerate Tejas Mk1A Fighter Jet Schedule - Defence.in",
+                        "source": "Defence.in",
+                        "date": "Tue, 29 Sep 2026 07:00:00 GMT",
+                        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNaVcydFRZb25ES1RPTFg1OTJFZFRUQkV2a2RnUFllTWJxMGdhVi1kbEZjYmhoRmhZTmxmNHJsWFF6Q2FiVXRuTFcyUHUtSEljVWt6OC01RFBfMUx4Tk9mZmZsSzBVdTkzaDFXeEs1RTFxWTFrVWVSTzhRd1BuOGtfTnd6WnFVY3RTTmREb3pkaVZ4Wm15Wkgtb3NLZTB3Q181QVRaQzhqSlQwbFNpWkthZUYzWXJNdTloLXM5VE9MbUtOZ0p6VWc?oc=5"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "role": "model",
+            "parts": [
+              {
+                "text": "**Can Kaveri reduce Tejas's dependence on US engines?**\n\n1. **Current Dependency:** The Tejas Mk1 and Mk1A rely entirely on the US-origin **GE F404-IN20** engine (84 kN afterburning thrust), while the planned Tejas Mk2 depends on the **GE F414-INS6** (98 kN) [lookup_engine]. Delays in GE engine deliveries have directly bottlenecked Tejas Mk1A handovers to the IAF [lookup_engine].\n2. **Kaveri Status & Thrust Gap:** The GTRE Kaveri engine programme achieved around 70–73 kN afterburning thrust in past test campaigns [get_kaveri_milestones]. Against the Tejas Mk1/Mk1A's 84 kN requirement, the Kaveri has an absolute thrust gap of **11 kN** (achieving ~86.9% of the required target, or a **13.1% shortfall**) [calculate_gap].\n3. **Recent Developments:** Although recent reports (late 2026) confirm that the IAF has lent a Tejas fighter to DRDO to flight-test the indigenous Kaveri engine [search_news], the Kaveri has never been certified for the Tejas [get_kaveri_milestones]. It is currently being pursued primarily in dry derivative variants for unmanned platforms rather than as a near-term powerplant for the Tejas fleet [get_kaveri_milestones]. \n\n**VERDICT:** **No** (Confidence: **High**)\n*While flight-testing on a Tejas testbed has begun [search_news], the Kaveri engine cannot currently replace US engines on the Tejas due to insufficient thrust, a lack of flight certification, and a multi-decade development lag [get_kaveri_milestones].*",
+                "thoughtSignature": "EqQBCqEBAVjVB3tQHL+p5+Suo6ryrsHWWrqTJgNlZGUVhppEJa9jTveoHZNRuvfjKzU4IJmRmaBjPCFZwGNZHAGaSpM40bTNq75Ah31s0MIt6FpM5/gT+gdSc3FOS6xTQEBOqOv5LIfy65tgcmfIBy+GJbLiTVaA7f5HGr45GHvBB3NXjO/WbmdVreIkmLvO4g6eukmqGoV0rTWFJ3WJeFwYCPP77m0="
+              }
+            ]
+          }
+        ],
+        "tools": [
+          {
+            "functionDeclarations": [
+              {
+                "name": "lookup_engine",
+                "description": "Look up which engine powers a Tejas variant: supplier, thrust, orders, deliveries, dates and dependency notes (from local public-info data).",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "aircraft": {
+                      "type": "string",
+                      "enum": [
+                        "Tejas Mk1",
+                        "Tejas Mk1A",
+                        "Tejas Mk2"
+                      ],
+                      "description": "Tejas variant"
+                    }
+                  },
+                  "required": [
+                    "aircraft"
+                  ]
+                }
+              },
+              {
+                "name": "get_kaveri_milestones",
+                "description": "Get the Kaveri engine programme status: test history, thrust achieved vs target (kN), partnerships, current direction and sources.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {}
+                }
+              },
+              {
+                "name": "calculate_gap",
+                "description": "Compute the gap between a current value and a target (e.g. thrust in kN): absolute gap, percent of target achieved, percent shortfall.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "current": {
+                      "type": "number",
+                      "description": "Current/achieved value (kN)"
+                    },
+                    "target": {
+                      "type": "number",
+                      "description": "Target/required value (kN), must be > 0"
+                    }
+                  },
+                  "required": [
+                    "current",
+                    "target"
+                  ]
+                }
+              },
+              {
+                "name": "search_news",
+                "description": "Search recent news headlines (Google News RSS) on a topic. Returns up to 6 items with title, source, date, link.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "topic": {
+                      "type": "string",
+                      "description": "Search phrase, e.g. \"Tejas F404 engine delivery\""
+                    },
+                    "days": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 90,
+                      "description": "Look-back window in days (1-90, default 30)"
+                    }
+                  },
+                  "required": [
+                    "topic"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "response": {
+        "candidates": [
+          {
+            "content": {
+              "parts": [
+                {
+                  "text": "**Can Kaveri reduce Tejas's dependence on US engines?**\n\n1. **Current Dependency:** The Tejas Mk1 and Mk1A rely entirely on the US-origin **GE F404-IN20** engine (84 kN afterburning thrust), while the planned Tejas Mk2 depends on the **GE F414-INS6** (98 kN) [lookup_engine]. Delays in GE engine deliveries have directly bottlenecked Tejas Mk1A handovers to the IAF [lookup_engine].\n2. **Kaveri Status & Thrust Gap:** The GTRE Kaveri engine programme achieved around 70–73 kN afterburning thrust in past test campaigns [get_kaveri_milestones]. Against the Tejas Mk1/Mk1A's 84 kN requirement, the Kaveri has an absolute thrust gap of **11 kN** (achieving ~86.9% of the required target, or a **13.1% shortfall**) [calculate_gap].\n3. **Recent Developments:** Although recent reports (late 2026) confirm that the IAF has lent a Tejas fighter to DRDO to flight-test the indigenous Kaveri engine [search_news], the Kaveri has never been certified for the Tejas [get_kaveri_milestones]. It is currently being pursued primarily in dry derivative variants for unmanned platforms rather than as a near-term powerplant for the Tejas fleet [get_kaveri_milestones]. \n\n**VERDICT:** **No** (Confidence: **High**)\n*While flight-testing on a Tejas testbed has begun [search_news], the Kaveri engine cannot currently replace US engines on the Tejas due to insufficient thrust, a lack of flight certification, and a multi-decade development lag [get_kaveri_milestones].*",
+                  "thoughtSignature": "EqQBCqEBAVjVB3tQHL+p5+Suo6ryrsHWWrqTJgNlZGUVhppEJa9jTveoHZNRuvfjKzU4IJmRmaBjPCFZwGNZHAGaSpM40bTNq75Ah31s0MIt6FpM5/gT+gdSc3FOS6xTQEBOqOv5LIfy65tgcmfIBy+GJbLiTVaA7f5HGr45GHvBB3NXjO/WbmdVreIkmLvO4g6eukmqGoV0rTWFJ3WJeFwYCPP77m0="
+                }
+              ],
+              "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0
+          }
+        ],
+        "usageMetadata": {
+          "promptTokenCount": 3985,
+          "candidatesTokenCount": 393,
+          "totalTokenCount": 4378,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 3985
+            }
+          ],
+          "serviceTier": "standard"
+        },
+        "modelVersion": "gemini-3.5-flash-lite",
+        "responseId": "ArAoa--qE-mbwbUP4qpe"
+      }
+    }
+  ]
+}

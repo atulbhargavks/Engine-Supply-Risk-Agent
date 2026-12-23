@@ -1,0 +1,24 @@
+{
+  "note": "Approximate figures from public reporting; verify before relying",
+  "program": "Kaveri (GTX-35VS), GTRE/DRDO",
+  "thrust_kn": {
+    "target_afterburning": 81, "target_dry": 51,
+    "achieved_afterburning_range": [70, 73], "achieved_afterburning_best": 73,
+    "confidence": "medium",
+    "source": "Public reporting on GTRE tests incl. high-altitude tests in Russia (Gromov Flight Research Institute)"
+  },
+  "tests": [
+    { "when": "2000s-2010s", "what": "Ground and high-altitude tests in Russia reaching roughly 70-73 kN wet", "source": "Public reporting; exact dates uncertain" }
+  ],
+  "certification_for_tejas": "Never certified or cleared for Tejas; Tejas Mk1/Mk1A fly on F404.",
+  "current_direction": {
+    "summary": "Pursued as a dry derivative (~46-49 kN) for unmanned combat aircraft",
+    "dry_derivative_thrust_kn": [46, 49],
+    "confidence": "medium",
+    "source": "Public reporting on DRDO plans (2024-2025)"
+  },
+  "partnerships": [
+    { "partner": "Safran (France)", "what": "Reported talks (2025) on a higher-thrust engine for AMCA", "confidence": "low-medium", "source": "Defence media reports 2025" }
+  ],
+  "status": "Not a near-term replacement for F404/F414 on Tejas"
+}
