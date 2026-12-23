@@ -25,6 +25,77 @@ A small standalone web app (Node + Express, no frameworks beyond that) where a F
 | `calculate_gap(current, target)` | Gap, % achieved, % shortfall (kN) | plain code |
 | `search_news(topic, days)` | Up to 6 recent headlines | Google News RSS |
 
+## Tool schemas
+The declarations in `tools.js`, shown as JSON. `agent.js` sends each one as `{ "type": "function", "function": <declaration> }`.
+
+### `lookup_engine`
+```json
+{
+  "name": "lookup_engine",
+  "description": "Look up which engine powers a Tejas variant: supplier, thrust, orders, deliveries, dates and dependency notes (from local public-info data).",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "aircraft": { "type": "string", "enum": ["Tejas Mk1", "Tejas Mk1A", "Tejas Mk2"], "description": "Tejas variant" }
+    },
+    "required": ["aircraft"]
+  }
+}
+```
+
+### `get_kaveri_milestones`
+```json
+{
+  "name": "get_kaveri_milestones",
+  "description": "Get the Kaveri engine programme status: test history, thrust achieved vs target (kN), partnerships, current direction and sources.",
+  "parameters": { "type": "object", "properties": {} }
+}
+```
+
+### `calculate_gap`
+```json
+{
+  "name": "calculate_gap",
+  "description": "Compute the gap between a current value and a target (e.g. thrust in kN): absolute gap, percent of target achieved, percent shortfall.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "current": { "type": "number", "description": "Current/achieved value (kN)" },
+      "target": { "type": "number", "description": "Target/required value (kN), must be > 0" }
+    },
+    "required": ["current", "target"]
+  }
+}
+```
+
+### `search_news`
+```json
+{
+  "name": "search_news",
+  "description": "Search recent news headlines (Google News RSS) on a topic. Returns up to 6 items with title, source, date, link.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "topic": { "type": "string", "description": "Search phrase, e.g. \"Tejas F404 engine delivery\"" },
+      "days": { "type": "integer", "minimum": 1, "maximum": 90, "description": "Look-back window in days (1-90, default 30)" }
+    },
+    "required": ["topic"]
+  }
+}
+```
+
+## Weekly email
+`weekly-report.js` asks the agent for the past week's Tejas engine news (F404, F414, Kaveri) with a risk verdict and emails it, with the headline links, from your Gmail address to itself. It needs Node 20+ (required by nodemailer).
+
+1. Create a Google [app password](https://myaccount.google.com/apppasswords) (needs 2-Step Verification).
+2. On GitHub, under Settings → Secrets and variables → Actions, add the secrets `FIREWORKS_API_KEY`, `GMAIL_USER` and `GMAIL_APP_PASSWORD`.
+3. It runs every Monday at 08:00 IST. To run it now: Actions tab → Weekly report → Run workflow.
+
+To try it locally, put the same values in `.env` and run `npm run weekly-report`. Add `-- --dry-run` to print the report instead of sending it (only `FIREWORKS_API_KEY` is needed).
+
+- GitHub can delay scheduled runs, and in public repos disables them after 60 days without repository activity.
+- The report passes through, and is stored by, Google's Gmail, so the US-only setting under Data residency does not cover it.
+
 ## Error handling
 - Tools give actionable errors (e.g. `Unknown aircraft 'Mk3'. Valid options: ...`); the model sees them and can retry with corrected args.
 - Fireworks HTTP errors (400/401/403/404/429/500/503) become friendly messages; 429/503 are retried once. Timeouts, cut-off replies (`finish_reason: length`) and empty replies are reported as errors.
@@ -45,7 +116,7 @@ Each run saves `logs/run-<timestamp>.json` with the UI events and every Firework
 Keep your key in `.env` (git-ignored). Never commit it.
 
 ## Data residency
-Model calls go only to `us.api.fireworks.ai` with a `-us` model ID, with no fallback. This US-only setting covers **model calls only**: `search_news` still queries Google News (India edition), and run logs are stored on your machine.
+Model calls go only to `us.api.fireworks.ai` with a `-us` model ID, with no fallback. This US-only setting covers **model calls only**: `search_news` still queries Google News (India edition), and run logs are saved on your machine (the sample runs in `logs/` are also committed to this repository).
 
 ## Data caveat
 Figures are approximate, from public reporting; verify before relying.
